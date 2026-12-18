@@ -1,0 +1,7 @@
+id = "rosewood-code-theme"
+name = "Rosewood Theme"
+version = "0.1.0"
+schema_version = 1
+authors = ["Kate Salesin"]
+description = "A 6-variant color theme family: Rosewood, Spruce, Mahogany (dark), Aspen, Birch, Maple (light)."
+repository = "https://github.com/Rosewood-Theme/rosewood-theme-zed"
