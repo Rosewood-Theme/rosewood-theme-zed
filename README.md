@@ -62,9 +62,12 @@ The palette (`pinecone.config.js`) and the generator script that produces these 
 its output into this repo (expects this repo checked out as a sibling
 directory). See that repo's README for how to regenerate.
 
-`themes/_pinecone-zed-theme-template.json` is the source template the
-generator fills in — don't hand-edit the generated `themes/<family>.json`
-files next to it, since a rebuild overwrites them.
+`theme-template/_pinecone-zed-theme-template.json` is the source template
+the generator fills in — kept out of `themes/` on purpose, since Zed's own
+extension packaging treats every `.json` file under `themes/` as a theme
+file to validate, and this template isn't one on its own. Don't hand-edit
+the generated `themes/<family>.json` files, since a rebuild overwrites
+them.
 
 Each family file pairs a dark variant with its light counterpart (e.g.
 `rosewood.json` holds both Rosewood and Aspen), matching how Zed's own

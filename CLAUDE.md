@@ -3,7 +3,9 @@
 The Zed port of Rosewood Theme (6 variants: Rosewood/Spruce/Mahogany dark,
 plus a light counterpart for each — Aspen/Birch/Maple). This repo holds
 only what Zed's extension packaging needs: `extension.toml` and
-`themes/*.json` — nothing else.
+`themes/*.json` — nothing else. The source template lives in its own
+`theme-template/` folder, deliberately *not* under `themes/` — see the
+packaging note below for why.
 
 **The palette and the build tooling do not live here.** `pinecone.config.js`
 and `scripts/build-zed.mjs` live in the head repo:
@@ -142,13 +144,33 @@ capture runs.
 
 ## Packaging / publishing
 
-Not yet published. The planned route is a PR to
+Published: PR to
 [zed-industries/extensions](https://github.com/zed-industries/extensions)
 (the extension goes in as a git submodule, plus an `extensions.toml`
-entry). Two naming constraints to keep in mind before submitting: the
+entry) — https://github.com/zed-industries/extensions/pull/8720, opened
+from a personal fork (`ksalesin/extensions`) per that repo's own guidance
+to fork to a personal account rather than an org, so maintainers can push
+fixes. Two naming constraints that mattered before submitting: the
 extension id can't contain "zed"/"Zed"/"extension" (ours is
 `rosewood-code-theme`, chosen to dodge both that rule and an unrelated,
 already-registered `rosewood-theme` id by a different author), and a
 theme-only extension should contain nothing but themes. At most 3 PRs can
 be open at once on that repo, and an untested submission gets closed
 without feedback — test locally first.
+
+**CI packaging gotcha (found via the PR's own failing required check, not
+caught by local `zed: install dev extension` testing):** Zed's actual
+packaging step (`zed-extension` CLI, run by that repo's CI) tries to
+parse and validate *every* `.json` file under `themes/` as a full theme
+family — it isn't scoped to files actually referenced anywhere. The first
+version of this port kept the source template
+(`_pinecone-zed-theme-template.json`) alongside the generated output in
+`themes/`, matching the JetBrains/Sublime convention of templates living
+next to what they generate — but that template is just a `style`
+fragment, not a full `{name, author, themes}` document, so CI failed with
+`missing field "name"` at the template's own last line. Fixed by moving
+the template into its own `theme-template/` folder, outside `themes/`
+entirely, and pointing `build-zed.mjs`'s read path there — `zed: install
+dev extension` testing locally didn't catch this because it doesn't run
+the same strict per-file validation the registry's CI does; a required
+CI check failing on the PR was the first real signal.
